@@ -2,8 +2,9 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { handleDemo } from "./routes/demo";
+import { registerNestOnExpress } from "./nest-app";
 
-export function createServer() {
+export async function createServer() {
   const app = express();
 
   // Middleware
@@ -18,6 +19,8 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
+
+  await registerNestOnExpress(app);
 
   return app;
 }
