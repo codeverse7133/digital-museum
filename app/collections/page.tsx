@@ -1,0 +1,3 @@
+import { Shell, Eyebrow, ImageCard } from '@/components/site';
+import { collections, museums } from '@/lib/data';
+export default function CollectionsPage(){return <Shell><section className="page-hero"><div className="container"><Eyebrow>Lưu trữ theo chủ đề</Eyebrow><h1>Bộ sưu tập</h1><p>Những nhóm hiện vật được kết nối theo chủ đề, đơn vị lưu trữ và câu chuyện chung.</p></div></section><section className="section container"><div className="card-grid">{collections.map(c=><ImageCard key={c.id} image={c.cover} title={c.title} kicker={museums.find(m=>m.id===c.museumId)?.name||'Bộ sưu tập'} description={c.description} href={`/collections/${c.slug}`}/>)}</div></section></Shell>}
