@@ -1,0 +1,3 @@
+import { Shell, Eyebrow, ImageCard } from '@/components/site';
+import { exhibitions, museums } from '@/lib/data';
+export default function ExhibitionsPage(){return <Shell><section className="page-hero"><div className="container"><Eyebrow>Chủ đề tuyển chọn</Eyebrow><h1>Triển lãm trực tuyến</h1><p>Những hành trình nội dung kết nối hiện vật theo chủ đề, câu chuyện và ghi chú biên tập.</p></div></section><section className="section container"><div className="card-grid">{exhibitions.map(e=><ImageCard key={e.id} image={e.cover} title={e.title} kicker={museums.find(m=>m.id===e.museumId)?.name||'Triển lãm'} description={e.description} href={`/exhibitions/${e.slug}`} meta={`${e.startsAt} — ${e.endsAt}`}/>)}</div></section></Shell>}
