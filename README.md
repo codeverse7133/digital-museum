@@ -113,3 +113,11 @@ The museum directory includes a small set of Vietnamese institutions with links 
 ## Latest technical review
 
 See [`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) for the implementation assessment, test evidence, known limitations, and local acceptance checklist. The current revision includes cookie-auth hardening, backend-backed public artifact/tour detail pages, Three.js panorama and GLB viewers, local development media upload, and manual audio-guide attachment. Automatic TTS and production object storage remain integration tasks.
+
+## Thử nghiệm hồ sơ trống đồng Đông Sơn
+
+1. Chạy backend migrations và `npm run seed:demo` trong thư mục `backend`.
+2. Chạy `npm run seed:dong-son` trong `backend` để import hồ sơ thật dựa trên nguồn Bảo tàng Lịch sử Quốc gia.
+3. Mở `/artifacts/trong-dong-dong-son`, `/collections/trong-dong-va-van-hoa-dong-son`, `/exhibitions/trong-dong-dong-son-van-minh-thoi-dung-nuoc` và tìm `trống đồng` tại `/search`.
+4. Đăng nhập CMS tại `/admin`; mở `/admin/curation` để tạo collection, exhibition, tour, scene và hotspot trong phạm vi museum membership.
+5. Transcript có thể đọc ngay; TTS chưa được cấu hình. Panorama/GLB chỉ hiển thị khi tải lên asset thật có quyền sử dụng.
