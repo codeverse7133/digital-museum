@@ -7,8 +7,17 @@
 - Narration generation persists `queued` then `processing`, and finishes as `ready` or `failed`.
 - Generated MP3 files are stored under `MEDIA_STORAGE_DIR/<museum-id>/` and represented by a `media_assets` row. The existing public media endpoint serves ready media only when the narration is publicly visible.
 - Cache key includes transcript text, language, voice, speaking rate and provider. A ready narration with the same key in the same museum reuses its audio media.
-- Public artifact narration listing now returns transcript rows even if audio is queued or failed; `audioMedia` is null until ready. This keeps text fallback available.
+- Public artifact narration listing now returns transcript rows even if audio is queued or failed; `audioMedia` is null until ready. This keeps text fallback available. Artifact detail also returns transcript-only narrations instead of hiding them.
 - Retries are bounded to 1–5 attempts (default 3), with short exponential backoff.
+
+## Audio guide lifecycle in the CMS
+
+- `POST /museums/:museumId/narrations` stores a transcript without requiring an audio file, so an artifact can be documented before audio exists.
+- `GET /museums/:museumId/narrations?artifactId=...` lists the narrations shown in the admin artifact modal.
+- `PATCH /museums/:museumId/narrations/:id` updates title/transcript/language/voice. Changing the spoken content detaches the previous audio so a stale recording is never served.
+- `DELETE /museums/:museumId/narrations/:id/audio` detaches audio while keeping the transcript; `DELETE /museums/:museumId/narrations/:id` removes the narration.
+- `POST /museums/:museumId/narrations/:id/audio` attaches an uploaded MP3/WAV/OGG file; `POST .../generate-audio` queues TTS.
+- When no audio media exists, the public artifact page offers browser SpeechSynthesis playback as a fallback, so the transcript can still be listened to without a configured TTS key.
 
 No database migration is required: the existing schema already contains narration status, provider, voice, text hash, audio media and error fields. No API key is included in this repository. Without `GOOGLE_CLOUD_TTS_API_KEY`, the job ends as `failed` with `TTS_PROVIDER_NOT_CONFIGURED`, while transcript remains accessible.
 
