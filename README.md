@@ -60,7 +60,7 @@ The remote image URLs are illustrative Unsplash images. Confirm licensing and re
 - Public pages still read from the in-memory relational demo repositories. `lib/backend-api.ts` provides the API adapter, but the page components have not yet been migrated to asynchronous API loading.
 - Admin actions remain UI prototypes and are not yet wired to the backend CRUD/workflow endpoints.
 - The tour viewer demonstrates scene navigation and hotspots over static illustrative images; it is not a true 360° panorama renderer yet.
-- The backend currently records narration/TTS requests but does not call a real TTS provider or generate audio.
+- Narration transcripts can be created without audio; audio is uploaded and attached manually or generated through the configured Google Cloud TTS provider. When no audio is available the public page can read the transcript with the browser SpeechSynthesis API.
 - The backend reserves media metadata and storage keys, but a signed S3-compatible upload and completion-verification adapter is still required.
 - Favorite and share controls are not yet connected to authenticated API calls.
 
@@ -112,4 +112,12 @@ The museum directory includes a small set of Vietnamese institutions with links 
 
 ## Latest technical review
 
-See [`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) for the implementation assessment, test evidence, known limitations, and local acceptance checklist. The current revision includes cookie-auth hardening, backend-backed public artifact/tour detail pages, Three.js panorama and GLB viewers, local development media upload, and manual audio-guide attachment. Automatic TTS and production object storage remain integration tasks.
+See [`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md) for the implementation assessment, test evidence, known limitations, and local acceptance checklist. The current revision includes cookie-auth hardening, backend-backed public artifact/tour detail pages, Three.js panorama and GLB viewers, local development media upload, narration transcript/audio management, optional Google Cloud TTS generation and a browser speech fallback. Production object storage remains an integration task.
+
+## Thử nghiệm hồ sơ trống đồng Đông Sơn
+
+1. Chạy backend migrations và `npm run seed:demo` trong thư mục `backend`.
+2. Chạy `npm run seed:dong-son` trong `backend` để import hồ sơ thật dựa trên nguồn Bảo tàng Lịch sử Quốc gia.
+3. Mở `/artifacts/trong-dong-dong-son`, `/collections/trong-dong-va-van-hoa-dong-son`, `/exhibitions/trong-dong-dong-son-van-minh-thoi-dung-nuoc` và tìm `trống đồng` tại `/search`.
+4. Đăng nhập CMS tại `/admin`; mở `/admin/curation` để tạo collection, exhibition, tour, scene và hotspot trong phạm vi museum membership.
+5. Transcript có thể đọc ngay; TTS chưa được cấu hình. Panorama/GLB chỉ hiển thị khi tải lên asset thật có quyền sử dụng.
